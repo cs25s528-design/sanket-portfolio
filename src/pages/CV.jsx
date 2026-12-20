@@ -72,7 +72,7 @@ export default function CV() {
           {/* Education & Experience Grid */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
             gap: '30px'
           }}>
             {/* Education Card */}
@@ -131,7 +131,7 @@ export default function CV() {
           {/* Skills and Awards Card */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
             gap: '30px'
           }}>
             {/* Skills */}

@@ -39,7 +39,7 @@ export default function Navbar() {
           <img src={`${import.meta.env.BASE_URL}My_photo.jpeg`} alt="Sanket Sandip Kumbhar" className="navbar-avatar" />
           <div className="navbar-title">
             <span className="navbar-name">Sanket S. Kumbhar</span>
-            <span className="navbar-subtitle">Computer Vision & Document Analysis Researcher</span>
+            <span className="navbar-subtitle">Computer Vision &amp; Document Analysis</span>
           </div>
         </Link>
 
@@ -62,13 +62,15 @@ export default function Navbar() {
             onMouseEnter={() => isDesktop && setActiveDropdown('livedocs')}
             onMouseLeave={() => isDesktop && setActiveDropdown(null)}
           >
-            <span 
+            <button
+              type="button"
               className={`nav-item ${location.pathname.startsWith('/live-docs') ? 'active' : ''}`}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+              aria-expanded={activeDropdown === 'livedocs'}
+              aria-haspopup="true"
               onClick={() => handleDropdownClick('livedocs')}
             >
               Live Docs <ChevronDown size={14} />
-            </span>
+            </button>
             {activeDropdown === 'livedocs' && (
               <div className="dropdown-menu show" onClick={closeAll}>
                 <span className="dropdown-section">Classical CV</span>
@@ -79,7 +81,6 @@ export default function Navbar() {
                 <Link to="/live-docs/canny" className="dropdown-item">Canny Edge Detection</Link>
                 <Link to="/live-docs/sobel" className="dropdown-item">Sobel Edge Detection</Link>
                 <Link to="/live-docs/laplacian" className="dropdown-item">Laplacian & Marr-Hildreth</Link>
-                <Link to="/live-docs/harris" className="dropdown-item">Harris Corner Detection</Link>
                 <Link to="/live-docs/nms" className="dropdown-item">Non-maximum Suppression</Link>
                 <span className="dropdown-section">Morphology</span>
                 <Link to="/live-docs/erosion" className="dropdown-item">Erosion</Link>
@@ -98,21 +99,6 @@ export default function Navbar() {
             Publications
           </Link>
 
-          <Link 
-            to="/resources" 
-            className={`nav-item ${isActive('/resources') ? 'active' : ''}`}
-            onClick={closeAll}
-          >
-            Resources
-          </Link>
-
-          <Link 
-            to="/cv" 
-            className={`nav-item ${isActive('/cv') ? 'active' : ''}`}
-            onClick={closeAll}
-          >
-            CV
-          </Link>
         </div>
       </div>
     </nav>

@@ -48,11 +48,10 @@ export default function Home() {
             Researcher in Computer Vision &amp; Scanned Document Analysis
           </p>
           <p style={{ color: 'var(--text-muted)', marginBottom: '24px', fontSize: '1.05rem', lineHeight: '1.7' }}>
-            I am a researcher working in computer vision, document image analysis, handwritten document understanding, text-line segmentation, Pattern Recognition, OCR, medical-record digitization, and deep-learning-based visual recognition.
+            I am a researcher working in computer vision, document image analysis, handwritten document understanding, text-line segmentation, pattern recognition, OCR, medical record digitization, and deep learning based visual recognition.
           </p>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             <Link to="/publications" className="btn btn-primary">View Publications</Link>
-            <Link to="/resources" className="btn btn-secondary">Research Resources</Link>
             <a href={`${import.meta.env.BASE_URL}Sanket_CV.pdf`} download className="btn btn-secondary" style={{ gap: '8px' }}>
               Download CV
             </a>

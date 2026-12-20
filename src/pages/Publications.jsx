@@ -38,7 +38,7 @@ export default function Publications() {
     <div style={{ animation: 'fadeIn 0.6s ease' }}>
       <h1 style={{ fontSize: '2.2rem', marginBottom: '8px' }}>Publications</h1>
       <p style={{ color: 'var(--text-muted)', marginBottom: '30px' }}>
-        Verified academic papers, journal articles, and conference publications will be listed here after publication metadata is added.
+        Conference and journal publications, with citation details and available paper links.
       </p>
 
       {/* Filter Tabs */}

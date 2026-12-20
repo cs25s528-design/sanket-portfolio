@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { Upload, Download, Settings, BookOpen } from 'lucide-react';
 import * as cv from '../data/cvAlgorithms';
 
@@ -22,6 +22,7 @@ function renderEquation(value) {
 export default function LiveDocs() {
   const { demoId } = useParams();
   const currentDemo = demoId || 'averaging';
+  const availableDemos = ['averaging', 'gaussian', 'median', 'thresholding', 'canny', 'sobel', 'laplacian', 'nms', 'erosion', 'dilation', 'opening', 'closing'];
 
   // State
   const [noiseType, setNoiseType] = useState('gauss');
@@ -509,8 +510,12 @@ export default function LiveDocs() {
 
   const config = demoConfigs[currentDemo] || demoConfigs.averaging;
 
+  if (!availableDemos.includes(currentDemo)) {
+    return <Navigate to="/live-docs/averaging" replace />;
+  }
+
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr 280px', gap: '30px', animation: 'fadeIn 0.6s ease' }}>
+    <div className="live-docs-layout" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 280px', gap: '30px', animation: 'fadeIn 0.6s ease' }}>
       {/* Main Workspace Area */}
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
@@ -991,13 +996,6 @@ export default function LiveDocs() {
             style={{ justifyContent: 'flex-start', textAlign: 'left', padding: '10px 16px', fontSize: '0.88rem' }}
           >
             Laplacian (LoG)
-          </Link>
-          <Link 
-            to="/live-docs/harris" 
-            className={`btn ${currentDemo === 'harris' ? 'btn-primary' : 'btn-secondary'}`}
-            style={{ justifyContent: 'flex-start', textAlign: 'left', padding: '10px 16px', fontSize: '0.88rem' }}
-          >
-            Harris Corner Detector
           </Link>
           <Link 
             to="/live-docs/nms" 

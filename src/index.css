@@ -144,13 +144,12 @@ a:hover {
 }
 
 .navbar-subtitle {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
   font-weight: 500;
-  max-width: 280px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  max-width: 260px;
+  white-space: normal;
+  line-height: 1.35;
 }
 
 .navbar-links {
@@ -167,6 +166,9 @@ a:hover {
   color: var(--text-muted);
   border-radius: var(--radius-sm);
   cursor: pointer;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
 }
 
 .nav-item:hover, .nav-item.active {
@@ -327,5 +329,34 @@ a:hover {
     padding-left: 20px;
     background-color: transparent;
     display: flex;
+  }
+
+  .live-docs-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .navbar-container {
+    padding: 0 14px;
+  }
+
+  .navbar-avatar {
+    width: 42px;
+    height: 42px;
+  }
+
+  .navbar-name {
+    font-size: 1rem;
+  }
+
+  .navbar-subtitle {
+    max-width: 220px;
+    font-size: 0.68rem;
+  }
+
+  .main-content {
+    padding-left: 16px;
+    padding-right: 16px;
   }
 }
